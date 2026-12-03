@@ -188,10 +188,12 @@ textarea{resize:vertical;min-height:84px;font-size:1rem;line-height:1.5}
 <label>Velocidade (km/h)<input id="vel" type="number" inputmode="decimal" min="1" step="0.5"></label>
 <label>Entre bicos (cm)<input id="esp" type="number" inputmode="decimal" min="10" step="5" value="50"></label>
 <label>Barra (m)<input id="larg" type="number" inputmode="decimal" min="1" step="1"></label>
+<label>Bicos na barra<input id="nbicos" type="number" inputmode="numeric" min="2" step="1"></label>
 <label>Área (ha)<input id="area" type="number" inputmode="decimal" min="0" step="50" value="1000"></label>
 <label>Aplicações/safra<input id="apl" type="number" inputmode="decimal" min="1" step="1" value="8"></label>
 <label>Tanque (L)<input id="tanque" type="number" inputmode="decimal" min="100" step="100" value="3000"></label>
 </div>
+<div class="doses">Barra pronta (ou ajuste barra, bicos e espaço acima: um acerta os outros)<div class="chips" id="barras"></div></div>
 <div class="doses">Dose típica na telemetria, por produto<div class="chips" id="doses"></div></div>
 </section>
 
@@ -326,7 +328,7 @@ Reabastecimento de 30 min é só um exemplo; troque pelo tempo da fazenda.</p>
 <p class="rodape" id="rodape"></p>
 </main>
 <script>
-const REF = {"gerado": "01/12/2026", "n_maquinas": 36, "n_talhoes": 642, "vel": 18.8, "parada": 44, "ha_h": 20.1, "faixas": [{"faixa": "<50", "sob": 2.3, "n": 389}, {"faixa": "50-150", "sob": 2.0, "n": 194}, {"faixa": "150-300", "sob": 1.5, "n": 54}, {"faixa": "300-600", "sob": 1.3, "n": 3}], "doses": [{"nome": "Aplicação no plantio", "dose": 120}, {"nome": "Fungicida", "dose": 200}, {"nome": "Dessecante", "dose": 60}, {"nome": "Herbicida", "dose": 60}], "largura": 30, "custo_fixo_m": 17.82, "produto_ha": 100.0, "aplicacao_ha": 54.0, "diesel_rs": 7.46, "diesel": {"l_h": 15.1, "l_ha": 0.82, "produtos": [{"nome": "herbicida", "l_h": 12.1, "l_ha": 0.67, "n": 10}, {"nome": "fungicida", "l_h": 15.5, "l_ha": 0.99, "n": 8}, {"nome": "dessecante", "l_h": 15.8, "l_ha": 0.58, "n": 11}]}, "fontes": "Custo fixo e de aplicação: Fundação ABC, abr/2026. Produto: Aprosoja-MS/Agroadvance, nov/2025 (por aplicação). Diesel S-10: média Brasil, out/2026 (Ticket Log). Telemetria: pulverizadores de referência, medianas.", "formas": [{"nome": "pequeno", "pts": [[853, 209], [785, 190], [754, 164], [638, 114], [399, 114], [266, 51], [192, 0], [105, 6], [12, 112], [0, 157], [5, 228], [39, 312], [92, 345], [203, 351], [307, 399], [427, 521], [498, 557], [495, 580], [576, 718], [599, 706], [590, 647], [624, 648], [637, 635], [674, 562], [660, 534], [694, 479], [731, 452], [769, 379], [763, 358], [814, 297]]}, {"nome": "médio", "pts": [[0, 537], [10, 555], [287, 560], [379, 573], [439, 556], [589, 584], [801, 592], [858, 584], [927, 600], [975, 587], [1295, 618], [1310, 596], [1349, 597], [1375, 629], [1437, 665], [1507, 693], [1832, 887], [2003, 973], [1767, 490], [1611, 239], [1397, 167], [1385, 185], [1374, 345], [1363, 355], [933, 266], [926, 249], [964, 22], [949, 0], [138, 0], [67, 233], [65, 297], [8, 466]]}, {"nome": "grande", "pts": [[1885, 305], [2014, 22], [2007, 0], [690, 0], [631, 10], [383, 0], [359, 10], [123, 0], [89, 10], [96, 31], [82, 47], [65, 1], [0, 8], [108, 233], [140, 219], [144, 196], [162, 201], [149, 223], [271, 436], [274, 462], [259, 479], [319, 611], [374, 704], [533, 1052], [577, 1066], [1538, 1033]]}], "whatsapp": "5566996008900"};
+const REF = {"gerado": "03/12/2026", "n_maquinas": 36, "n_talhoes": 642, "vel": 18.8, "parada": 44, "ha_h": 20.1, "faixas": [{"faixa": "<50", "sob": 2.3, "n": 389}, {"faixa": "50-150", "sob": 2.0, "n": 194}, {"faixa": "150-300", "sob": 1.5, "n": 54}, {"faixa": "300-600", "sob": 1.3, "n": 3}], "doses": [{"nome": "Aplicação no plantio", "dose": 120}, {"nome": "Fungicida", "dose": 200}, {"nome": "Dessecante", "dose": 60}, {"nome": "Herbicida", "dose": 60}], "largura": 30, "custo_fixo_m": 17.82, "produto_ha": 100.0, "aplicacao_ha": 54.0, "diesel_rs": 7.46, "diesel": {"l_h": 15.1, "l_ha": 0.82, "produtos": [{"nome": "herbicida", "l_h": 12.1, "l_ha": 0.67, "n": 10}, {"nome": "fungicida", "l_h": 15.5, "l_ha": 0.99, "n": 8}, {"nome": "dessecante", "l_h": 15.8, "l_ha": 0.58, "n": 11}]}, "fontes": "Custo fixo e de aplicação: Fundação ABC, abr/2026. Produto: Aprosoja-MS/Agroadvance, nov/2025 (por aplicação). Diesel S-10: média Brasil, out/2026 (Ticket Log). Telemetria: pulverizadores de referência, medianas.", "formas": [{"nome": "pequeno", "pts": [[853, 209], [785, 190], [754, 164], [638, 114], [399, 114], [266, 51], [192, 0], [105, 6], [12, 112], [0, 157], [5, 228], [39, 312], [92, 345], [203, 351], [307, 399], [427, 521], [498, 557], [495, 580], [576, 718], [599, 706], [590, 647], [624, 648], [637, 635], [674, 562], [660, 534], [694, 479], [731, 452], [769, 379], [763, 358], [814, 297]]}, {"nome": "médio", "pts": [[0, 537], [10, 555], [287, 560], [379, 573], [439, 556], [589, 584], [801, 592], [858, 584], [927, 600], [975, 587], [1295, 618], [1310, 596], [1349, 597], [1375, 629], [1437, 665], [1507, 693], [1832, 887], [2003, 973], [1767, 490], [1611, 239], [1397, 167], [1385, 185], [1374, 345], [1363, 355], [933, 266], [926, 249], [964, 22], [949, 0], [138, 0], [67, 233], [65, 297], [8, 466]]}, {"nome": "grande", "pts": [[1885, 305], [2014, 22], [2007, 0], [690, 0], [631, 10], [383, 0], [359, 10], [123, 0], [89, 10], [96, 31], [82, 47], [65, 1], [0, 8], [108, 233], [140, 219], [144, 196], [162, 201], [149, 223], [271, 436], [274, 462], [259, 479], [319, 611], [374, 704], [533, 1052], [577, 1066], [1538, 1033]]}], "whatsapp": "5566996008900"};
 const ISO = [["01","#f28c28",0.1],["015","#3fa34d",0.15],["02","#f2d024",0.2],["025","#a78bfa",0.25],["03","#2a6fdb",0.3],
              ["04","#d62828",0.4],["05","#7a4b2a",0.5],["06","#8d8d8d",0.6],["08","#ffffff",0.8],["10","#8ecae6",1.0]];
 const RAMPA = ["#F4F7FF","#E4EBFE","#C9D6FE","#A5BBFF","#7E9AFF","#5B78FA","#3A4FD1","#3245AC","#202E84","#10175F"];
@@ -610,6 +612,16 @@ function iniciar(){
   $('cfix').value = Math.round((REF.custo_fixo_m||17.82)*(REF.largura||30));
   $('lh').value = (REF.diesel && REF.diesel.l_h) ? REF.diesel.l_h : '';
   $('rsl').value = REF.diesel_rs || 7.46;
+  // barra, bicos e espaço entre bicos andam juntos: bicos = barra × 100 ÷ espaço (cm)
+  function bicosDaBarra(){ const l=num('larg'), e=num('esp'); if(l>0 && e>0) $('nbicos').value=Math.round(l*100/e); }
+  $('larg').addEventListener('input',bicosDaBarra); $('esp').addEventListener('input',bicosDaBarra);
+  $('nbicos').addEventListener('input',function(){ const l=num('larg'), n=num('nbicos'); if(l>0 && n>=2) $('esp').value=Math.round(l*1000/n)/10; });
+  [[30,60,50],[36,72,50],[42,84,50]].forEach(function(p){
+    const b=document.createElement('button'); b.type='button'; b.textContent=p[0]+' m · '+p[1]+' bicos · '+br(p[2]/100,2)+' m';
+    b.dataset.larg=p[0]; b.dataset.esp=p[2];
+    b.onclick=function(){ $('larg').value=p[0]; $('esp').value=p[2]; $('nbicos').value=p[1]; conta(); }; $('barras').appendChild(b);
+  });
+  bicosDaBarra();
   (REF.doses||[]).forEach(function(d){
     const b=document.createElement('button'); b.type='button'; b.textContent=d.nome+' '+d.dose+' L/ha'; b.dataset.dose=d.dose;
     b.onclick=function(){$('dose').value=d.dose; conta();}; $('doses').appendChild(b);
@@ -628,6 +640,7 @@ function iniciar(){
 function conta(){
   const dose=num('dose'), vel=num('vel'), esp=num('esp'), larg=num('larg'), area=num('area'), apl=num('apl'), tanque=num('tanque');
   document.querySelectorAll('#doses button').forEach(function(b){b.setAttribute('aria-pressed', String(parseFloat(b.dataset.dose)===dose));});
+  document.querySelectorAll('#barras button').forEach(function(b){b.setAttribute('aria-pressed', String(parseFloat(b.dataset.larg)===larg && parseFloat(b.dataset.esp)===esp));});
   // 1 · ponta
   const q = dose*vel*esp/60000;                         // L/min por bico
   const pmin=num('pmin'), pmax=num('pmax');
